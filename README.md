@@ -2,7 +2,7 @@
 
 > **30 秒把流水账变成高颜值交互式年终述职网页 / 把名单题库变成断网也能投屏的元旦年会大屏（支持 AI Skill + 零代码双击离线版）**
 
-* **Online Preview (GitHub Pages)**: `https://<your-username>.github.io/<your-repo>/` *(部署后自动生效)*
+* **Online Preview (GitHub Pages)**: https://wlopblives.github.io/ai-efficiency-studio-lite/
 * **Offline Usage**: 下载本仓库后直接双击 `index.html` 即可在浏览器离线运行，**零外部 CDN、零构建工具、零联网依赖**（本地 `file:` 协议已内置兜底配置）。
 
 ---

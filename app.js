@@ -21,8 +21,8 @@
         status: "pending_launch"
       }
     },
-    bilibiliUrl: "",
-    githubRepoUrl: ""
+    bilibiliUrl: "https://space.bilibili.com/98444421",
+    githubRepoUrl: "https://github.com/wlopblives/ai-efficiency-studio-lite"
   };
 
   var PRESETS = window.LITE_PRESETS || {};

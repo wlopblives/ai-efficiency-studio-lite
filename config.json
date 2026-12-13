@@ -1,0 +1,21 @@
+{
+  "brandName": "AI效率工坊",
+  "products": {
+    "report": {
+      "title": "2026 年终述职 & 复盘可视化网页生成器",
+      "priceCny": 9.9,
+      "skillpayUrl": "https://skillpay.alipay.com",
+      "skillId": "PENDING",
+      "status": "pending_launch"
+    },
+    "screen": {
+      "title": "年会 / 元旦晚会 & 互动课堂大屏 HTML 生成器",
+      "priceCny": 9.9,
+      "skillpayUrl": "https://skillpay.alipay.com",
+      "skillId": "PENDING",
+      "status": "pending_launch"
+    }
+  },
+  "bilibiliUrl": "https://space.bilibili.com/98444421",
+  "githubRepoUrl": "https://github.com/wlopblives/ai-efficiency-studio-lite"
+}

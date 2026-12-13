@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI效率工坊 · 年终述职网页 &amp; 年会互动大屏在线体验版</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="bg-glow bg-glow-a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-b" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">⚡</span>
+        <div>
+          <strong id="brandName">AI效率工坊</strong>
+          <span class="brand-sub">开源在线体验版 · 零依赖离线优先</span>
+        </div>
+      </div>
+      <nav class="topbar-actions" aria-label="快捷导航">
+        <a class="nav-link" href="#studioSection">在线体验</a>
+        <a class="nav-link" href="#compareSection">版本对比</a>
+        <a class="nav-link" id="topRepoLink" href="#proSection" hidden>GitHub 仓库</a>
+        <button type="button" class="btn btn-gold btn-sm" data-open-modal="report">¥9.90 解锁完整版</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-badge">2026 年终 &amp; 元旦效率工具矩阵 · 开源体验站</div>
+      <h1 class="hero-title">
+        30 秒把流水账变成高颜值交互式年终述职网页<br>
+        <span class="hero-accent">把名单题库变成断网也能投屏的元旦年会大屏</span>
+      </h1>
+      <p class="hero-subtitle">
+        支持 <strong>AI Skill</strong> + <strong>零代码双击离线版</strong>：浏览器开箱即用，支持 GitHub Pages 在线预览与本地 <code>file:</code> 协议双击运行。下方可立即试用两个核心工具的 Lite 体验版。
+      </p>
+      <div class="hero-cta-row">
+        <button type="button" class="btn btn-primary" data-jump-tab="report">体验 · 年终述职网页版</button>
+        <button type="button" class="btn btn-secondary" data-jump-tab="screen">体验 · 晚会与课堂大屏</button>
+        <a class="btn btn-ghost" href="#proSection">查看 ¥9.90 买断完整版</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill"><span class="dot dot-green"></span> 零外部 CDN · 断网可用</div>
+        <div class="stat-pill"><span class="dot dot-gold"></span> 一键导出独立 HTML</div>
+        <div class="stat-pill"><span class="dot dot-cyan"></span> ¥9.90 一次买断 · 双端交付</div>
+      </div>
+    </section>
+
+    <!-- Dual-Tab Interactive Lite Studio -->
+    <section id="studioSection" class="studio-shell">
+      <div class="tab-bar" role="tablist" aria-label="工具体验切换">
+        <button
+          type="button"
+          class="tab-btn active"
+          role="tab"
+          aria-selected="true"
+          id="tabBtnReport"
+          data-tab="report"
+        >
+          <span class="tab-icon" aria-hidden="true">📊</span>
+          <span>年终述职网页版 <small>体验版</small></span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          id="tabBtnScreen"
+          data-tab="screen"
+        >
+          <span class="tab-icon" aria-hidden="true">🎉</span>
+          <span>晚会 &amp; 互动课堂大屏 <small>体验版</small></span>
+        </button>
+      </div>
+
+      <!-- TAB 1: YEAR-END REPORT LITE -->
+      <div id="panelReport" class="tab-panel active" role="tabpanel" aria-labelledby="tabBtnReport">
+        <div class="panel-grid">
+          <div class="editor-card">
+            <div class="card-head">
+              <div>
+                <h2>快速填报核心指标</h2>
+                <p class="muted">切换内置示例或直接修改指标，右侧实时预览并可导出带体验水印的网页。</p>
+              </div>
+              <div class="preset-group" role="group" aria-label="述职预设模板">
+                <button type="button" class="chip-btn active" data-report-preset="ops">销售/运营复盘</button>
+                <button type="button" class="chip-btn" data-report-preset="product">产品/研发汇报</button>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <label class="field">
+                <span>汇报主标题</span>
+                <input type="text" id="rptTitle" maxlength="60" placeholder="2026 年度述职报告">
+              </label>
+              <label class="field">
+                <span>汇报人 / 部门</span>
+                <input type="text" id="rptPresenter" maxlength="40" placeholder="业务部 · 负责人">
+              </label>
+            </div>
+            <div class="form-grid-2">
+              <label class="field">
+                <span>副标题 / 核心定调</span>
+                <input type="text" id="rptSubtitle" maxlength="80" placeholder="年度复盘与下阶段规划">
+              </label>
+              <label class="field">
+                <span>汇报日期</span>
+                <input type="text" id="rptDate" maxlength="24" placeholder="2026 年 12 月">
+              </label>
+            </div>
+
+            <div class="sub-label">核心 KPI 指标（最多 4 项）</div>
+            <div id="kpiEditorList" class="kpi-editor-list"></div>
+
+            <div class="sub-label">年度 3 大核心亮点</div>
+            <div class="highlights-editor">
+              <input type="text" id="hl0" maxlength="140" aria-label="亮点 1" placeholder="亮点 1">
+              <input type="text" id="hl1" maxlength="140" aria-label="亮点 2" placeholder="亮点 2">
+              <input type="text" id="hl2" maxlength="140" aria-label="亮点 3" placeholder="亮点 3">
+            </div>
+
+            <div class="editor-actions">
+              <button type="button" id="btnExportReport" class="btn btn-gold">导出体验版网页 (.html)</button>
+              <button type="button" id="btnResetReport" class="btn btn-ghost">恢复当前预设</button>
+              <span id="exportToast" class="toast-inline" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="preview-card" aria-label="年终述职实时预览">
+            <div class="preview-chrome">
+              <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="chrome-url">year-end-report-lite.html</span>
+              <span class="watermark-pill">体验版水印 · LITE</span>
+            </div>
+            <div class="report-stage">
+              <div class="stage-watermark" aria-hidden="true">AI效率工坊 · 体验版预览水印</div>
+              <div class="rpt-hero">
+                <div class="rpt-meta">
+                  <span id="prevPresenter" class="meta-badge"></span>
+                  <span id="prevDate" class="meta-date"></span>
+                </div>
+                <h3 id="prevTitle"></h3>
+                <p id="prevSubtitle" class="rpt-sub"></p>
+              </div>
+
+              <div id="prevKpis" class="prev-kpi-grid"></div>
+
+              <div class="prev-chart-box">
+                <div class="chart-head">
+                  <span>指标达成指数概览</span>
+                  <small class="muted">实时 SVG 可视化</small>
+                </div>
+                <div id="prevChartWrap" class="svg-chart-wrap"></div>
+              </div>
+
+              <div class="prev-highlights">
+                <div class="hl-title">年度关键成果</div>
+                <ul id="prevHighlights" class="hl-list"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: PARTY & CLASSROOM SCREEN LITE -->
+      <div id="panelScreen" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnScreen" hidden>
+        <div class="lite-notice">
+          <div>
+            <strong>体验版说明：</strong>互动抽奖预设 <strong>12 位示例名单（体验上限 12 人）</strong>；完整买断版支持不限人数 CSV/粘贴导入、互动答题舞台、3 套全屏主题换肤与一键导出纯净无水印投屏网页。
+          </div>
+          <button type="button" class="btn btn-gold btn-sm" data-open-modal="screen">解锁完整大屏版</button>
+        </div>
+
+        <div class="screen-grid">
+          <!-- Lucky Draw -->
+          <section class="stage-card draw-card">
+            <div class="stage-card-head">
+              <div>
+                <h2>互动抽奖台</h2>
+                <p class="muted">自动去重 · 不会重复抽中已获奖人员</p>
+              </div>
+              <span id="rosterCapBadge" class="cap-badge">12 / 12 体验名单</span>
+            </div>
+
+            <div class="draw-spotlight">
+              <div class="spotlight-label" id="drawStatusLabel">准备就绪 · 点击开始抽取</div>
+              <div class="spotlight-name" id="drawSpotlight">等待抽奖</div>
+            </div>
+
+            <div class="draw-controls">
+              <button type="button" id="btnToggleDraw" class="btn btn-gold">开始抽奖</button>
+              <button type="button" id="btnResetDraw" class="btn btn-ghost">重置名单</button>
+            </div>
+
+            <div class="roster-edit-row">
+              <label class="field">
+                <span>自定义体验名单（逗号或换行分隔，最多截取前 12 人）</span>
+                <textarea id="rosterInput" rows="2" placeholder="输入姓名，空格/逗号/换行分隔"></textarea>
+              </label>
+              <button type="button" id="btnApplyRoster" class="btn btn-secondary btn-sm">应用名单</button>
+            </div>
+
+            <div id="rosterPool" class="roster-pool" aria-label="候选名单状态"></div>
+            <div id="winnersWrap" class="winners-wrap">
+              <span class="muted">中奖记录：</span>
+              <span id="winnersList" class="winners-list">暂无</span>
+            </div>
+          </section>
+
+          <!-- Right Column: Scoreboard + Timer -->
+          <div class="screen-side">
+            <section class="stage-card">
+              <div class="stage-card-head">
+                <div>
+                  <h2>小组积分 PK 榜</h2>
+                  <p class="muted">现场抢答 / 团队对抗实时计分</p>
+                </div>
+                <button type="button" id="btnResetScores" class="btn btn-ghost btn-sm">清零重置</button>
+              </div>
+              <div id="scoreboardList" class="scoreboard-list"></div>
+            </section>
+
+            <section class="stage-card">
+              <div class="stage-card-head">
+                <div>
+                  <h2>课堂 / 答题倒计时</h2>
+                  <p class="muted">支持 30s / 60s 一键切换与结束提示音</p>
+                </div>
+                <button type="button" id="btnToggleMute" class="btn btn-ghost btn-sm" aria-pressed="false">🔔 提示音：开</button>
+              </div>
+
+              <div class="timer-presets">
+                <button type="button" class="chip-btn active" data-timer-sec="30">30 秒快答</button>
+                <button type="button" class="chip-btn" data-timer-sec="60">60 秒讨论</button>
+              </div>
+
+              <div class="timer-readout" id="timerDisplay">00:30</div>
+              <div class="timer-bar-track" aria-hidden="true">
+                <div class="timer-bar-fill" id="timerBarFill"></div>
+              </div>
+
+              <div class="timer-actions">
+                <button type="button" id="btnTimerToggle" class="btn btn-primary">开始计时</button>
+                <button type="button" id="btnTimerReset" class="btn btn-ghost">复位</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pro vs Lite Feature Matrix -->
+    <section id="compareSection" class="compare-section">
+      <div class="section-head">
+        <span class="section-eyebrow">开源体验版 VS 完整买断版</span>
+        <h2>按需选择：先免费试用，满意再 ¥9.90 一次买断</h2>
+        <p class="muted">买断版同时包含 <strong>AI Agent Skill 包（支持主流 AI 编程助手 CLI 批量生成）</strong> 与 <strong>双击即用的零代码离线完整工作室</strong>，无订阅套路。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>功能维度</th>
+              <th>开源在线体验版 (Lite · ¥0)</th>
+              <th class="pro-col">SkillPay 完整买断版 (Pro · ¥9.90)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>交付形态</td>
+              <td>网页在线体验</td>
+              <td class="pro-col"><strong>AI Skill 包 + 完整离线 HTML 工作室 + Python CLI</strong></td>
+            </tr>
+            <tr>
+              <td>年终述职网页</td>
+              <td>2 套预设 · 4 个指标 · 体验水印导出</td>
+              <td class="pro-col"><strong>3 套高管主题 + 智能乱序文本提取 + 时间轴 + 演讲备注 + A4 打印</strong></td>
+            </tr>
+            <tr>
+              <td>年会 / 课堂大屏</td>
+              <td>12 人示例抽奖 + 基础计分 + 30/60s 计时</td>
+              <td class="pro-col"><strong>不限人数 CSV 导入 + 互动答题舞台 + 随机点名器 + 3 套换肤</strong></td>
+            </tr>
+            <tr>
+              <td>导出网页纯净度</td>
+              <td>含「体验版水印」提示条</td>
+              <td class="pro-col"><strong>一键导出无水印独立可交互网页 / 纯净大屏</strong></td>
+            </tr>
+            <tr>
+              <td>断网运行与隐私</td>
+              <td>支持本地文件运行</td>
+              <td class="pro-col"><strong>100% 本地离线执行，数据不上云，零外部请求</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SkillPay Dual-Product CTA -->
+    <section id="proSection" class="pro-section">
+      <div class="section-head">
+        <span class="section-eyebrow">支付宝 SkillPay 自动发货</span>
+        <h2>两款效率工具独立买断，各仅 ¥9.90</h2>
+        <p class="muted">拍下即自动获取完整压缩包（含 <code>SKILL.md</code>、Python 标准库生成器与零代码离线工作室）。</p>
+      </div>
+
+      <div class="pro-cards">
+        <article class="pro-card" id="cardReportPro">
+          <div class="pro-card-top">
+            <span class="pro-tag">效率述职必备</span>
+            <span class="status-pill" id="reportStatusPill">即将上架</span>
+          </div>
+          <h3 id="reportProTitle">2026 年终述职 &amp; 复盘可视化网页生成器</h3>
+          <p class="pro-desc">粘贴流水账自动解析出 KPI 卡片、里程碑时间轴与 SVG 图表，一键导出免安装高管汇报网页 &amp; PDF。</p>
+          <ul class="pro-bullets">
+            <li>Python 3.12 零第三方依赖 CLI + 离线 Studio</li>
+            <li>3 套主题：商务深蓝 / 极光岩灰 / 暖调刊物</li>
+            <li>支持隐藏演讲备注与无水印独立 HTML 分享</li>
+          </ul>
+          <div class="pro-card-foot">
+            <div class="price-box">
+              <span class="price-currency">¥</span>
+              <span class="price-num" id="reportPrice">9.90</span>
+              <span class="price-unit">买断价</span>
+            </div>
+            <button type="button" class="btn btn-gold" data-open-modal="report" id="btnBuyReport">
+              前往 SkillPay 获取
+            </button>
+          </div>
+        </article>
+
+        <article class="pro-card" id="cardScreenPro">
+          <div class="pro-card-top">
+            <span class="pro-tag pro-tag-cyan">活动 / 课堂高频</span>
+            <span class="status-pill" id="screenStatusPill">即将上架</span>
+          </div>
+          <h3 id="screenProTitle">年会 / 元旦晚会 &amp; 互动课堂大屏 HTML 生成器</h3>
+          <p class="pro-desc">16:9 全屏投屏双模式：年会抽奖/答题/积分榜 + 课堂随机点名/小组 PK/抢答倒计时，断网照样稳。</p>
+          <ul class="pro-bullets">
+            <li>支持百人/千人名单粘贴与 CSV 导入导出</li>
+            <li>3 套节庆舞台皮肤：中国红鎏金 / 赛博霓虹 / 暖冬跨年</li>
+            <li>一键导出隐藏设置栏的纯净现场交互大屏</li>
+          </ul>
+          <div class="pro-card-foot">
+            <div class="price-box">
+              <span class="price-currency">¥</span>
+              <span class="price-num" id="screenPrice">9.90</span>
+              <span class="price-unit">买断价</span>
+            </div>
+            <button type="button" class="btn btn-primary" data-open-modal="screen" id="btnBuyScreen">
+              前往 SkillPay 获取
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footerBrand">AI效率工坊</strong> · 开源在线体验版 · 零外部依赖静态站
+      </div>
+      <div class="footer-links">
+        <a id="footerBilibili" href="#" target="_blank" rel="noopener noreferrer" hidden>B 站教程主页</a>
+        <a id="footerGithub" href="#" target="_blank" rel="noopener noreferrer" hidden>GitHub 源码</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SkillPay Modal -->
+  <div id="skillpayModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <span class="pro-tag">支付宝 SkillPay 官方自动发货</span>
+          <h3 id="modalTitle">商品详情与买断获取</h3>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseModal" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="modalDesc" class="muted"></p>
+        <div class="modal-meta-box">
+          <div><span>买断价格</span><strong id="modalPrice">¥9.90</strong></div>
+          <div><span>Skill ID</span><code id="modalSkillId">PENDING</code></div>
+          <div><span>上架状态</span><strong id="modalStatus">待发布 / 商店主页</strong></div>
+        </div>
+        <div class="modal-tips">
+          买断后获得完整 <code>.zip</code> 包，含：<code>SKILL.md</code>（AI 助手可直接调用）、<code>scripts/</code> Python 自动生成脚本，以及双击即可离线运行的完整版 <code>studio.html</code>。
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" id="btnCancelModal">先继续体验</button>
+        <a id="modalCheckoutLink" href="https://skillpay.alipay.com" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+          打开 SkillPay 商品页
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./presets.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

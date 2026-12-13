@@ -9,16 +9,16 @@
       report: {
         title: "2026 年终述职 & 复盘可视化网页生成器",
         priceCny: 9.9,
-        skillpayUrl: "https://skillpay.alipay.com",
-        skillId: "PENDING",
-        status: "pending_launch"
+        skillpayUrl: "https://skillpay.alipay.com/user/product?merchantId=2088432680567409&productId=P0806000217845353",
+        skillId: "P0806000217845353",
+        status: "selling"
       },
       screen: {
         title: "年会 / 元旦晚会 & 互动课堂大屏 HTML 生成器",
         priceCny: 9.9,
-        skillpayUrl: "https://skillpay.alipay.com",
-        skillId: "PENDING",
-        status: "pending_launch"
+        skillpayUrl: "https://skillpay.alipay.com/user/product?merchantId=2088432680567409&productId=P0806000217850055",
+        skillId: "P0806000217850055",
+        status: "selling"
       }
     },
     bilibiliUrl: "https://space.bilibili.com/98444421",
@@ -188,8 +188,8 @@
 
   function formatStatusLabel(status, skillId) {
     var s = String(status || "").toLowerCase();
-    if (s === "live" || s === "launched" || s === "active") {
-      return { text: "已上线 · 自动发货", isLive: true };
+    if (s === "live" || s === "launched" || s === "active" || s === "selling") {
+      return { text: "销售中 · 自动发货", isLive: true };
     }
     if (skillId && skillId !== "PENDING") {
       return { text: "已上架 · ID " + skillId, isLive: true };

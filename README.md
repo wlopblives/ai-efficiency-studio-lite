@@ -31,11 +31,11 @@
 | 年会 / 课堂大屏 | 12 人示例抽奖 + 基础计分/计时 | **不限人数 CSV 导入 + 互动答题舞台 + 随机点名器 + 3 套全屏皮肤 + 纯净投屏导出** |
 | 隐私与离线 | 本地/Pages 静态运行 | **100% 本地离线生成，数据不上云** |
 
-### 两款 Pro 工具包清单
-1. **`year-end-report-html`（¥9.90）**：2026 年终述职 & 复盘可视化网页生成器
-2. **`party-class-screen-html`（¥9.90）**：年会 / 元旦晚会 & 互动课堂大屏 HTML 生成器
+### 两款 Pro 工具包清单（已上架 · 销售中）
+1. **`year-end-report-html`（¥9.90）**：2026 年终述职 & 复盘可视化网页生成器 — 商品 ID：`P0806000217845353` · [立即前往 SkillPay 买断](https://skillpay.alipay.com/user/product?merchantId=2088432680567409&productId=P0806000217845353)
+2. **`party-class-screen-html`（¥9.90）**：年会 / 元旦晚会 & 互动课堂大屏 HTML 生成器 — 商品 ID：`P0806000217850055` · [立即前往 SkillPay 买断](https://skillpay.alipay.com/user/product?merchantId=2088432680567409&productId=P0806000217850055)
 
-> 商品 ID 与最新直达链接维护于本仓库根目录的 [`config.json`](./config.json) 中，或直接访问 [支付宝 SkillPay 商店](https://skillpay.alipay.com)。
+> 商品 ID 与最新直达链接同步维护于本仓库根目录的 [`config.json`](./config.json) 中。
 
 ---
 
